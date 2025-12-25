@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Vehicle Identification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>AI-assisted Vehicle Identification</h1>
+    <p class="subtitle">
+        Professional tool for extracting vehicle details from CCTV images<br>
+        <em>Results are assistive estimates, not legal conclusions</em>
+    </p>
+
+    <form method="POST" enctype="multipart/form-data" onsubmit="showLoading()">
+        <div class="upload-box">
+
+            <input type="file" id="fileInput" name="image" class="file-input" required onchange="showFileName()">
+            <label for="fileInput" class="file-label">Choose Image</label>
+
+            <div class="file-name" id="fileName">No file selected</div>
+
+            <br><br>
+
+            <button type="submit">Analyze Image</button>
+        </div>
+    </form>
+
+    <div class="loading" id="loading" style="display:none;">
+        Processing image…
+    </div>
+
+    {% if image %}
+    <div class="preview">
+        <h3>Uploaded Image</h3>
+        <img src="{{ image }}">
+    </div>
+    {% endif %}
+
+    {% if results %}
+    <div class="results">
+        <h3>Detection Result</h3>
+        {% for r in results %}
+        <div class="result-card">
+            <strong>Vehicle Type:</strong> {{ r.vehicle }}<br>
+            <strong>Estimated Color:</strong> {{ r.color }}<br>
+            <strong>Confidence:</strong> {{ r.confidence }} ({{ r.confidence_level }})
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function showLoading() {
+    document.getElementById("loading").style.display = "block";
+}
+
+function showFileName() {
+    const input = document.getElementById("fileInput");
+    const label = document.getElementById("fileName");
+    label.textContent = input.files.length ? input.files[0].name : "No file selected";
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
